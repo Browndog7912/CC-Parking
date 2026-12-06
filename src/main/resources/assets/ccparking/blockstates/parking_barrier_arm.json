@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "display=true": {
+      "model": "ccparking:block/parking_barrier_boom"
+    },
+    "display=false": {
+      "model": "ccparking:block/parking_barrier_boom"
+    }
+  }
+}

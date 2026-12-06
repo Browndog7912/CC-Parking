@@ -1,0 +1,77 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "stripes": "ccparking:block/stripes",
+    "particle": "ccparking:block/stripes"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        6.75,
+        6.75
+      ],
+      "to": [
+        16,
+        9.25,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#stripes",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#stripes",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#stripes",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#stripes",
+          "uv": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#stripes",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#stripes",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        }
+      }
+    }
+  ]
+}

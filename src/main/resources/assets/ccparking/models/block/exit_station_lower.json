@@ -1,0 +1,146 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "dark": "ccparking:block/dark",
+    "metal": "ccparking:block/metal",
+    "particle": "ccparking:block/gray"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        2,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dark",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#dark",
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#dark",
+          "uv": [
+            4,
+            14,
+            13,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#dark",
+          "uv": [
+            4,
+            14,
+            13,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#dark",
+          "uv": [
+            3,
+            4,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#dark",
+          "uv": [
+            3,
+            4,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        2,
+        6
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            0,
+            11,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            0,
+            11,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            11,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            6,
+            0,
+            11,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            6,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            6,
+            11,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}
