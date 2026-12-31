@@ -1,0 +1,74 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev'
+}
+
+def mc = '1.21.1'
+def neoVersion = '21.1.265'
+def cct = '1.120.0'   // CC: Tweaked, compile-time API only
+
+version = rootProject.mod_version
+group = rootProject.maven_group
+
+base {
+    archivesName = "ccparking-neoforge-${mc}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    maven {
+        name = 'squiddev'
+        url = 'https://maven.squiddev.cc'
+        content { includeGroup 'cc.tweaked' }
+    }
+}
+
+neoForge {
+    version = neoVersion
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        ccparking {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    compileOnly "cc.tweaked:cc-tweaked-${mc}-core-api:${cct}"
+    compileOnly "cc.tweaked:cc-tweaked-${mc}-forge-api:${cct}"
+}
+
+sourceSets {
+    main {
+        java.srcDirs(
+                rootProject.file('shared/src/main/java'),
+                rootProject.file("mc${mc}/common/src/main/java"))
+        resources.srcDirs(
+                rootProject.file('shared/src/main/resources'),
+                rootProject.file("mc${mc}/common/src/main/resources"))
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

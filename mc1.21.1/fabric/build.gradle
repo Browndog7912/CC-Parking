@@ -1,0 +1,12 @@
+plugins {
+    id 'fabric-loom'
+}
+
+ext {
+    mc = '1.21.1'
+    fabricApi = '0.116.13+1.21.1'
+    cct = '1.120.0'
+    javaVersion = 21
+}
+
+apply from: rootProject.file('gradle/fabric-common.gradle')

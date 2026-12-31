@@ -1,12 +1,18 @@
 pluginManagement {
     repositories {
-        maven {
-            name = 'Fabric'
-            url = 'https://maven.fabricmc.net/'
-        }
-        mavenCentral()
+        maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+        maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases' }
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 
 rootProject.name = 'ccparking'
+
+// One project per game version and loader. They all compile the shared source folders
+// (shared/, shared-fabric/ and mcX/common/) together with their own.
+include 'fabric-1.20.1', 'fabric-1.20.4', 'fabric-1.21.1', 'neoforge-1.21.1'
+project(':fabric-1.20.1').projectDir = file('mc1.20.1/fabric')
+project(':fabric-1.20.4').projectDir = file('mc1.20.4/fabric')
+project(':fabric-1.21.1').projectDir = file('mc1.21.1/fabric')
+project(':neoforge-1.21.1').projectDir = file('mc1.21.1/neoforge')

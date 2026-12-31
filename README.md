@@ -1,23 +1,69 @@
 # CC: Parking
 
-A parking system for Minecraft 1.20.4 (Fabric). Requires Fabric API. CC: Tweaked is optional.
+Barriers, ticket dispensers, payment stations and exit stations. Pay for parking in emeralds.
+Optional CC: Tweaked integration.
 
-**Status:** version 1.2.0 has not yet been compiled against Minecraft or tested in game.
+| Minecraft | Loader | Java | Project folder | Jar |
+|---|---|---|---|---|
+| 1.20.1 | Fabric | 17 | `mc1.20.1/fabric` | `ccparking-fabric-1.20.1-1.3.0.jar` |
+| 1.20.4 | Fabric | 17 | `mc1.20.4/fabric` | `ccparking-fabric-1.20.4-1.3.0.jar` |
+| 1.21.1 | Fabric | 21 | `mc1.21.1/fabric` | `ccparking-fabric-1.21.1-1.3.0.jar` |
+| 1.21.1 | NeoForge | 21 | `mc1.21.1/neoforge` | `ccparking-neoforge-1.21.1-1.3.0.jar` |
 
-## Build the jar
+> **Status: not compiled or tested.** Version 1.3.0 was written without access to Mojang, Fabric,
+> NeoForge or Maven servers, so no build has ever been run. Expect a few compile errors on the
+> first `./gradlew build`, mostly where an API name differs in one Minecraft version. See
+> "If the build fails" below.
 
-You need JDK 17 or 21 and an internet connection (the first build downloads Minecraft and Fabric).
+## Build the jars
 
-    Windows:      gradlew.bat build
-    macOS/Linux:  ./gradlew build
+You need JDK 21 to run Gradle (the 1.20.x jars are still built for Java 17).
 
-The mod is `build/libs/ccparking-1.2.0.jar` (not the `-sources` jar). Put it in your `mods`
-folder together with Fabric API for 1.20.4.
+```
+./gradlew build                  # all four
+./gradlew :fabric-1.21.1:build   # one of them
+./gradlew :neoforge-1.21.1:runClient
+```
 
-No Java installed? Upload this folder to a GitHub repository. The included workflow builds
-it, and the jar appears under the Actions tab as a downloadable artifact.
+Jars appear in each project's `build/libs/`. Use the one without `-sources` or `-dev`.
 
-To try it in a development client: `./gradlew runClient`.
+## How the project is laid out
+
+All game code uses Mojang's official names, so one source tree serves both loaders. Each jar is
+built by compiling several folders together:
+
+| Folder | Holds | Used by |
+|---|---|---|
+| `shared/` | Everything that is the same on every version: blocks, menus, screens, ticket and fee logic, CC peripherals, textures, models, lang | all four |
+| `shared-fabric/` | Fabric entry points, CC registration through `PeripheralLookup` | the three Fabric builds |
+| `mc1.20.1/common/`, `mc1.20.4/common/`, `mc1.21.1/common/` | The small parts that changed between versions (see below) and that version's data pack (recipes, loot, tags) | that version |
+| `mcX/fabric/`, `mc1.21.1/neoforge/` | Loader specific: networking, `fabric.mod.json` / `neoforge.mods.toml`, build file | that loader |
+
+The loader never leaks into `shared/`: it talks to a `Platform` interface (register, mod list,
+config folder) that each loader implements.
+
+What differs per version, and where it is hidden:
+
+- `compat/Compat`: how to make an id and read or write a ticket's data (NBT on 1.20.x, a data component on 1.21).
+- `block/ModFacingBlock`: right click (`use` against `useWithoutItem`), `playerWillDestroy`'s return type, block codecs, middle-click item.
+- `block/ModBlockEntity`: saving, loading and syncing a block entity.
+- `item/ParkingTicketItem`: the tooltip method's signature.
+- `client/ModScreen`: how the background is drawn.
+- 1.21.1 only: `net/SaveSettingsPayload`, the wrench's one packet. On 1.20.x it is a raw buffer in `FabricNetworking`.
+
+To change the textures or models, edit `tools/make_assets.py` and run it; it rewrites `shared/`
+and all three data packs.
+
+## If the build fails
+
+The plugin and library versions were chosen from documentation, not from a build. If one cannot
+be found, change it here:
+
+- Loom: `build.gradle` (`fabric-loom`, currently `1.9-SNAPSHOT`)
+- ModDevGradle: `build.gradle` (`net.neoforged.moddev`, currently `2.0.147`)
+- Fabric API, CC: Tweaked, per Fabric project: `mcX/fabric/build.gradle`
+- NeoForge and CC: Tweaked: `mc1.21.1/neoforge/build.gradle`. The CC: Tweaked artifact name for NeoForge (`cc-tweaked-1.21.1-forge-api`) is the least certain.
+- Loader version: `gradle.properties`
 
 ## Setting up a car park
 
@@ -66,7 +112,7 @@ placed it) or an operator can do this. Press **Save** or Enter to keep changes.
 
 ## CC: Tweaked
 
-Install CC: Tweaked for 1.20.4 (built against 1.110.2) and the machines become peripherals.
+Install CC: Tweaked for your Minecraft version and the machines become peripherals. Built against 1.120.2 (1.20.1), 1.110.2 (1.20.4) and 1.120.0 (1.21.1).
 Put a computer directly against a machine, or connect it with wired modems (try the top or
 underside of a machine, since the sides are narrower than a full block).
 
@@ -112,3 +158,4 @@ file so a new one is written.
 | Payment Station | iron, glass pane, iron / iron, emerald, iron / iron, redstone, iron |
 | Exit Station | iron, glass pane, iron / iron, paper, iron / iron, redstone, iron |
 | Parking Wrench | iron, ., iron / ., iron, . / ., iron, . |
+
