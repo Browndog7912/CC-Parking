@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "ccparking"
+version = "${version}"
+displayName = "CC: Parking"
+description = '''Barriers, ticket dispensers, payment and exit stations. Pay for parking in emeralds.'''
+logoFile = "assets/ccparking/icon.png"
+
+[[dependencies.ccparking]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ccparking]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+# CC: Tweaked is optional; the peripherals are only registered when it is installed.
+[[dependencies.ccparking]]
+modId = "computercraft"
+type = "optional"
+versionRange = "[1.116,)"
+ordering = "AFTER"
+side = "BOTH"

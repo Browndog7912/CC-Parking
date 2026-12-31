@@ -6,12 +6,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Gradle needs Java 21. The 1.20.x builds still produce Java 17 classes.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: ccparking
-          path: build/libs/*.jar
+          path: |
+            mc*/fabric/build/libs/*.jar
+            mc*/neoforge/build/libs/*.jar

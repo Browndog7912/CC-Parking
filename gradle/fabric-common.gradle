@@ -1,0 +1,55 @@
+// Shared by the three Fabric projects. Each sets: mc, fabricApi, cct (CC: Tweaked), javaVersion.
+// Mojang's own names are used for the game code, so the source matches the NeoForge build.
+
+version = rootProject.mod_version
+group = rootProject.maven_group
+
+base {
+    archivesName = "ccparking-fabric-${mc}"
+}
+
+repositories {
+    maven {
+        name = 'squiddev'
+        url = 'https://maven.squiddev.cc'
+        content { includeGroup 'cc.tweaked' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApi}"
+    // CC: Tweaked is optional at runtime; only its API is needed to compile.
+    modCompileOnly "cc.tweaked:cc-tweaked-${mc}-fabric-api:${cct}"
+}
+
+sourceSets {
+    main {
+        java.srcDirs(
+                rootProject.file('shared/src/main/java'),
+                rootProject.file('shared-fabric/src/main/java'),
+                rootProject.file("mc${mc}/common/src/main/java"))
+        resources.srcDirs(
+                rootProject.file('shared/src/main/resources'),
+                rootProject.file("mc${mc}/common/src/main/resources"))
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = javaVersion
+    options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.toVersion(javaVersion)
+    targetCompatibility = JavaVersion.toVersion(javaVersion)
+}

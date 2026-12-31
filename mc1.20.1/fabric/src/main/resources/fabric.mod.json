@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "ccparking",
+  "version": "${version}",
+  "name": "CC: Parking",
+  "description": "Barriers, ticket dispensers, payment and exit stations. Pay for parking in emeralds.",
+  "license": "All-Rights-Reserved",
+  "icon": "assets/ccparking/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ccparking.fabric.CCParkingFabric"
+    ],
+    "client": [
+      "com.ccparking.fabric.CCParkingFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": ">=0.92.0"
+  },
+  "suggests": {
+    "computercraft": ">=1.109.5"
+  }
+}

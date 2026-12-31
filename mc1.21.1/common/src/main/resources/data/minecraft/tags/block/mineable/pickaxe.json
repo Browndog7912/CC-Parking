@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "ccparking:parking_barrier",
+    "ccparking:ticket_dispenser",
+    "ccparking:payment_station",
+    "ccparking:exit_station"
+  ]
+}
